@@ -1,0 +1,732 @@
+{
+  "content": {
+    "evidence": {
+      "evidenceList": [
+        {
+          "type": "DOCUMENT",
+          "title": "FIR Document FIR-2026-900004",
+          "status": "COLLECTED",
+          "evidenceId": "EV-900006",
+          "currentHolder": "IO Kabir Mehta",
+          "chainOfCustody": [],
+          "verificationResults": [
+            {
+              "algorithm": "SHA256",
+              "duplicate": false,
+              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "ORIGINAL"
+            }
+          ]
+        },
+        {
+          "type": "DOCUMENT",
+          "title": "Parking receipt",
+          "status": "COLLECTED",
+          "evidenceId": "EV-900007",
+          "currentHolder": "IO Kabir Mehta",
+          "chainOfCustody": [],
+          "verificationResults": [
+            {
+              "algorithm": "SHA256",
+              "duplicate": true,
+              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "DUPLICATE"
+            }
+          ]
+        },
+        {
+          "type": "DOCUMENT",
+          "title": "Parking CCTV request receipt",
+          "status": "STORED",
+          "evidenceId": "EV-900008",
+          "currentHolder": "CSO Meera Singh",
+          "chainOfCustody": [
+            {
+              "to": "CSO Meera Singh",
+              "from": "IO Kabir Mehta",
+              "notes": "Handed over in sealed envelope.",
+              "reason": "For scene review",
+              "timestamp": "2026-06-19T05:38:01.067Z"
+            }
+          ],
+          "verificationResults": [
+            {
+              "algorithm": "SHA256",
+              "duplicate": true,
+              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "DUPLICATE"
+            },
+            {
+              "algorithm": "SHA256",
+              "duplicate": true,
+              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "DUPLICATE"
+            }
+          ]
+        },
+        {
+          "type": "IMAGE",
+          "title": "Crime scene photo - scene.jpg",
+          "status": "COLLECTED",
+          "evidenceId": "EV-900009",
+          "currentHolder": "IO Kabir Mehta",
+          "chainOfCustody": [],
+          "verificationResults": [
+            {
+              "algorithm": "SHA256",
+              "duplicate": false,
+              "hashValue": "0936618c04c6c867c2b88b42599f873be1586da262bb2afaf127849fd5f873fe",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "ORIGINAL"
+            }
+          ]
+        },
+        {
+          "type": "AUDIO",
+          "title": "Crime scene voice note - scene-voice.mp3",
+          "status": "COLLECTED",
+          "evidenceId": "EV-900010",
+          "currentHolder": "IO Kabir Mehta",
+          "chainOfCustody": [],
+          "verificationResults": [
+            {
+              "algorithm": "SHA256",
+              "duplicate": false,
+              "hashValue": "fd2e88700991a6115eaa994a670ea2ce45b592be0c826f8f728ec203437a433f",
+              "integrityStatus": "VERIFIED",
+              "authenticityStatus": "ORIGINAL"
+            }
+          ]
+        }
+      ]
+    },
+    "suspects": [
+      {
+        "id": "772c9de0-e689-42ba-baf3-5e14eb2d3ffa",
+        "age": 31,
+        "alias": "Raka",
+        "phone": "+91-90123-45000",
+        "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+        "gender": "Male",
+        "status": "ACTIVE",
+        "address": "Shivaji Nagar, Bengaluru",
+        "fullName": "Rakesh Kumar",
+        "metadata": null,
+        "createdAt": "2026-06-19T05:38:00.129Z",
+        "updatedAt": "2026-06-19T05:38:00.167Z",
+        "description": "Updated after witness interview."
+      }
+    ],
+    "timeline": {
+      "events": [
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "d0e83a30-9ea3-4eb8-89e7-e18e9955c27d"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.066Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "97ac4c2e-14f4-4cad-8229-41da8d60d9ed"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.114Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "8ce45038-eebe-4ced-a8bd-f3373f9f4bbe"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.132Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Case created",
+          "metadata": {
+            "title": "E2E Vehicle Theft 1781847479031",
+            "caseId": "CASE-2026-900004"
+          },
+          "eventType": "CASE_CREATED",
+          "occurredAt": "2026-06-19T05:37:59.144Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence record created",
+          "metadata": {
+            "source": "FIR_RECORD",
+            "evidenceId": "EV-900006",
+            "publicCaseId": "CASE-2026-900004"
+          },
+          "eventType": "EVIDENCE_CREATED",
+          "occurredAt": "2026-06-19T05:37:59.561Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence file uploaded",
+          "metadata": {
+            "source": "FIR_RECORD",
+            "evidenceId": "EV-900006"
+          },
+          "eventType": "EVIDENCE_UPLOADED",
+          "occurredAt": "2026-06-19T05:37:59.562Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "FIR registered",
+          "metadata": {
+            "firNumber": "FIR-2026-900004"
+          },
+          "eventType": "FIR_REGISTERED",
+          "occurredAt": "2026-06-19T05:37:59.571Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Case status changed",
+          "metadata": {
+            "to": "CRIME_SCENE_VISITED",
+            "from": "FIR_REGISTERED"
+          },
+          "eventType": "STATUS_CHANGED",
+          "occurredAt": "2026-06-19T05:37:59.621Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "d0e83a30-9ea3-4eb8-89e7-e18e9955c27d"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.637Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "97ac4c2e-14f4-4cad-8229-41da8d60d9ed"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.647Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Officer assigned",
+          "metadata": {
+            "officerId": "8ce45038-eebe-4ced-a8bd-f3373f9f4bbe"
+          },
+          "eventType": "OFFICER_ASSIGNED",
+          "occurredAt": "2026-06-19T05:37:59.659Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence record created",
+          "metadata": {
+            "source": "CASE_ATTACHMENT",
+            "evidenceId": "EV-900007",
+            "publicCaseId": "CASE-2026-900004"
+          },
+          "eventType": "EVIDENCE_CREATED",
+          "occurredAt": "2026-06-19T05:38:00.028Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence file uploaded",
+          "metadata": {
+            "source": "CASE_ATTACHMENT",
+            "evidenceId": "EV-900007"
+          },
+          "eventType": "EVIDENCE_UPLOADED",
+          "occurredAt": "2026-06-19T05:38:00.036Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Case attachment added",
+          "metadata": {
+            "title": "Parking receipt",
+            "attachmentId": "5eccde62-4e46-4d31-bf89-5ba59aea4cb4"
+          },
+          "eventType": "CASE_ATTACHMENT_ADDED",
+          "occurredAt": "2026-06-19T05:38:00.088Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Suspect added",
+          "metadata": {
+            "entityId": "772c9de0-e689-42ba-baf3-5e14eb2d3ffa",
+            "fullName": "Rakesh Kumar"
+          },
+          "eventType": "SUSPECT_ADDED",
+          "occurredAt": "2026-06-19T05:38:00.138Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Witness added",
+          "metadata": {
+            "entityId": "21b90b91-2ff9-45ec-8325-be325b588e1c",
+            "fullName": "Meera Shah"
+          },
+          "eventType": "WITNESS_ADDED",
+          "occurredAt": "2026-06-19T05:38:00.196Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Victim added",
+          "metadata": {
+            "entityId": "a59675a2-272a-4da5-9b8a-69328adc5e00",
+            "fullName": "Arjun Nair"
+          },
+          "eventType": "VICTIM_ADDED",
+          "occurredAt": "2026-06-19T05:38:00.251Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Note added",
+          "metadata": {
+            "noteId": "7d235279-3ea9-4719-82c6-633e03247009"
+          },
+          "eventType": "NOTE_ADDED",
+          "occurredAt": "2026-06-19T05:38:00.299Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Task created",
+          "metadata": {
+            "title": "Collect parking CCTV",
+            "taskId": "c84ca6b7-7d04-4d31-a19f-d5859bad7560"
+          },
+          "eventType": "TASK_CREATED",
+          "occurredAt": "2026-06-19T05:38:00.380Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Task completed",
+          "metadata": {
+            "title": "Collect parking CCTV",
+            "taskId": "c84ca6b7-7d04-4d31-a19f-d5859bad7560"
+          },
+          "eventType": "TASK_COMPLETED",
+          "occurredAt": "2026-06-19T05:38:00.457Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Manual scene briefing",
+          "metadata": null,
+          "eventType": "MANUAL_ENTRY",
+          "occurredAt": "2026-06-19T05:38:00.541Z",
+          "description": "Officer briefed team at station."
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence record created",
+          "metadata": {
+            "title": "Parking CCTV request receipt",
+            "evidenceId": "EV-900008"
+          },
+          "eventType": "EVIDENCE_CREATED",
+          "occurredAt": "2026-06-19T05:38:00.866Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence file uploaded",
+          "metadata": {
+            "fileId": "6489732f-2241-43dd-81ac-086854e70af0",
+            "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+            "evidenceId": "EV-900008"
+          },
+          "eventType": "EVIDENCE_UPLOADED",
+          "occurredAt": "2026-06-19T05:38:00.986Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence hash verified",
+          "metadata": {
+            "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+            "evidenceId": "EV-900008"
+          },
+          "eventType": "HASH_VERIFIED",
+          "occurredAt": "2026-06-19T05:38:00.990Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Duplicate evidence file detected",
+          "metadata": {
+            "evidenceId": "EV-900008",
+            "duplicateOfHashId": "f4677cc2-04e1-42d6-8150-3b5a03cb4d74"
+          },
+          "eventType": "DUPLICATE_DETECTED",
+          "occurredAt": "2026-06-19T05:38:00.991Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence file uploaded",
+          "metadata": {
+            "fileId": "369d89c8-6a67-4086-ae6b-c8f5d2648aa4",
+            "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+            "evidenceId": "EV-900008"
+          },
+          "eventType": "EVIDENCE_UPLOADED",
+          "occurredAt": "2026-06-19T05:38:01.031Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence hash verified",
+          "metadata": {
+            "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",
+            "evidenceId": "EV-900008"
+          },
+          "eventType": "HASH_VERIFIED",
+          "occurredAt": "2026-06-19T05:38:01.035Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Duplicate evidence file detected",
+          "metadata": {
+            "evidenceId": "EV-900008",
+            "duplicateOfHashId": "f4677cc2-04e1-42d6-8150-3b5a03cb4d74"
+          },
+          "eventType": "DUPLICATE_DETECTED",
+          "occurredAt": "2026-06-19T05:38:01.036Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence custody transferred",
+          "metadata": {
+            "reason": "For scene review",
+            "evidenceId": "EV-900008",
+            "toOfficerId": "97ac4c2e-14f4-4cad-8229-41da8d60d9ed",
+            "fromOfficerId": "d0e83a30-9ea3-4eb8-89e7-e18e9955c27d"
+          },
+          "eventType": "EVIDENCE_TRANSFERRED",
+          "occurredAt": "2026-06-19T05:38:01.074Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Crime scene session started",
+          "metadata": {
+            "crimeType": "Theft",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab"
+          },
+          "eventType": "CRIME_SCENE_STARTED",
+          "occurredAt": "2026-06-19T05:38:01.203Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Crime scene photo captured",
+          "metadata": {
+            "photoId": "f30894cc-a80f-47bd-8ee4-fbf4bef9b4d8",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab"
+          },
+          "eventType": "PHOTO_CAPTURED",
+          "occurredAt": "2026-06-19T05:38:01.290Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Crime scene voice note recorded",
+          "metadata": {
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "voiceNoteId": "c3fb94f4-4dc6-4411-a76b-8db82d5eda07"
+          },
+          "eventType": "VOICE_NOTE_RECORDED",
+          "occurredAt": "2026-06-19T05:38:01.340Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence created from crime scene data",
+          "metadata": {
+            "sourceId": "f30894cc-a80f-47bd-8ee4-fbf4bef9b4d8",
+            "evidenceId": "EV-900009",
+            "sourceEntity": "CrimeScenePhoto"
+          },
+          "eventType": "EVIDENCE_CREATED",
+          "occurredAt": "2026-06-19T05:38:01.403Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Evidence created from crime scene data",
+          "metadata": {
+            "sourceId": "c3fb94f4-4dc6-4411-a76b-8db82d5eda07",
+            "evidenceId": "EV-900010",
+            "sourceEntity": "CrimeSceneVoiceNote"
+          },
+          "eventType": "EVIDENCE_CREATED",
+          "occurredAt": "2026-06-19T05:38:01.488Z",
+          "description": null
+        },
+        {
+          "actor": "IO Kabir Mehta",
+          "title": "Crime scene session completed",
+          "metadata": {
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab"
+          },
+          "eventType": "CRIME_SCENE_COMPLETED",
+          "occurredAt": "2026-06-19T05:38:01.538Z",
+          "description": null
+        }
+      ]
+    },
+    "witnesses": {
+      "witnesses": [
+        {
+          "phone": "+91-98989-11122",
+          "status": "ACTIVE",
+          "address": "Indiranagar, Bengaluru",
+          "fullName": "Meera Shah",
+          "interviewHistory": [],
+          "statementMetadata": {
+            "length": 40,
+            "hasStatement": true
+          }
+        }
+      ]
+    },
+    "caseSummary": {
+      "victims": [
+        {
+          "id": "a59675a2-272a-4da5-9b8a-69328adc5e00",
+          "phone": "+91-98765-43210",
+          "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+          "status": "ACTIVE",
+          "address": "12 MG Road, Bengaluru",
+          "fullName": "Arjun Nair",
+          "metadata": null,
+          "createdAt": "2026-06-19T05:38:00.246Z",
+          "updatedAt": "2026-06-19T05:38:00.272Z",
+          "impactNote": "Updated with insurance details pending."
+        }
+      ],
+      "suspects": [
+        {
+          "id": "772c9de0-e689-42ba-baf3-5e14eb2d3ffa",
+          "age": 31,
+          "alias": "Raka",
+          "phone": "+91-90123-45000",
+          "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+          "gender": "Male",
+          "status": "ACTIVE",
+          "address": "Shivaji Nagar, Bengaluru",
+          "fullName": "Rakesh Kumar",
+          "metadata": null,
+          "createdAt": "2026-06-19T05:38:00.129Z",
+          "updatedAt": "2026-06-19T05:38:00.167Z",
+          "description": "Updated after witness interview."
+        }
+      ],
+      "witnesses": [
+        {
+          "id": "21b90b91-2ff9-45ec-8325-be325b588e1c",
+          "phone": "+91-98989-11122",
+          "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+          "status": "ACTIVE",
+          "address": "Indiranagar, Bengaluru",
+          "fullName": "Meera Shah",
+          "metadata": null,
+          "createdAt": "2026-06-19T05:38:00.194Z",
+          "statement": "Updated statement with approximate time.",
+          "updatedAt": "2026-06-19T05:38:00.220Z"
+        }
+      ],
+      "caseInformation": {
+        "title": "E2E Vehicle Theft 1781847479031",
+        "caseId": "CASE-2026-900004",
+        "status": "CRIME_SCENE_VISITED",
+        "location": {
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "address": "Metro Station Parking Gate 2",
+          "latitude": 12.975,
+          "longitude": 77.605
+        },
+        "priority": "CRITICAL",
+        "createdAt": "2026-06-19T05:37:59.052Z",
+        "crimeType": "Vehicle Theft",
+        "description": "Scooter stolen from metro station parking during evening hours."
+      },
+      "assignedOfficers": [
+        {
+          "name": "IO Kabir Mehta",
+          "role": "Investigating Officer",
+          "email": "io.demo@veritra.local",
+          "status": "ACTIVE"
+        },
+        {
+          "name": "CSO Meera Singh",
+          "role": "Crime Scene Officer",
+          "email": "cso.demo@veritra.local",
+          "status": "ACTIVE"
+        },
+        {
+          "name": "SHO Arvind Menon",
+          "role": "Station House Officer",
+          "email": "sho.demo@veritra.local",
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "crimeSceneData": [
+      {
+        "id": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+        "notes": "Perimeter checked and parking attendant interviewed.",
+        "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+        "photos": [
+          {
+            "id": "f30894cc-a80f-47bd-8ee4-fbf4bef9b4d8",
+            "notes": "Parking bay photo",
+            "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+            "fileSize": 14,
+            "filename": "scene.jpg",
+            "mimeType": "image/jpeg",
+            "officerId": "d0e83a30-9ea3-4eb8-89e7-e18e9955c27d",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "timestamp": "2026-06-19T05:38:01.284Z",
+            "evidenceId": "d7ea5ad6-5391-4711-9231-fd7829c39c5b",
+            "gpsLocation": {
+              "lat": 12.975,
+              "lng": 77.605
+            },
+            "storagePath": "C:\\Users\\mukul\\Desktop\\Mukul Yadav\\Projects\\Veritra\\apps\\backend\\uploads\\evidence\\4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab\\10fd6081-010b-47bc-97b7-6c2e8e49e1a1-scene.jpg"
+          }
+        ],
+        "status": "COMPLETED",
+        "officer": {
+          "id": "97ac4c2e-14f4-4cad-8229-41da8d60d9ed",
+          "email": "cso.demo@veritra.local",
+          "phone": "+91-98765-43004",
+          "roleId": "d3041eb7-5539-41c9-ad41-f73b0feecd5b",
+          "fullName": "CSO Meera Singh",
+          "isActive": true,
+          "createdAt": "2026-06-19T05:26:19.863Z",
+          "updatedAt": "2026-06-19T05:26:19.863Z",
+          "badgeNumber": "DEMO-CSO-001",
+          "passwordHash": "$2a$12$gcqn5aID4xEqYPgCDdXIluM05GlUEaK3tfncwSzcd9cB.vr/G3W7i"
+        },
+        "createdAt": "2026-06-19T05:38:01.195Z",
+        "crimeType": "Theft",
+        "officerId": "97ac4c2e-14f4-4cad-8229-41da8d60d9ed",
+        "startedAt": "2026-06-19T05:38:01.195Z",
+        "updatedAt": "2026-06-19T05:38:01.531Z",
+        "voiceNotes": [
+          {
+            "id": "c3fb94f4-4dc6-4411-a76b-8db82d5eda07",
+            "notes": "Voice observation from scene",
+            "caseId": "fde41cc3-b77e-4191-8d5b-58650c25fb0e",
+            "duration": 14,
+            "fileSize": 67,
+            "filename": "scene-voice.mp3",
+            "mimeType": "audio/mpeg",
+            "officerId": "d0e83a30-9ea3-4eb8-89e7-e18e9955c27d",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "timestamp": "2026-06-19T05:38:01.330Z",
+            "evidenceId": "3d604822-a9af-4140-87dd-b7694a44d559",
+            "storagePath": "C:\\Users\\mukul\\Desktop\\Mukul Yadav\\Projects\\Veritra\\apps\\backend\\uploads\\evidence\\4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab\\9f394319-742b-4908-808d-864b98133b98-scene-voice.mp3"
+          }
+        ],
+        "completedAt": "2026-06-19T05:38:01.528Z",
+        "gpsLocation": {
+          "lat": 12.975,
+          "lng": 77.605
+        },
+        "checklistItems": [
+          {
+            "id": "82619a90-949c-4d4f-b84f-771be3d8174d",
+            "label": "Inspect entry point",
+            "createdAt": "2026-06-19T05:38:01.199Z",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "sortOrder": 1,
+            "updatedAt": "2026-06-19T05:38:01.259Z",
+            "checklistId": "d71785e4-cdb2-4909-8372-b1bb64077dd7",
+            "completedAt": "2026-06-19T05:38:01.256Z",
+            "isCompleted": true
+          },
+          {
+            "id": "7127fd5b-92b8-4f63-a129-1a360e6d19cb",
+            "label": "Photograph damage",
+            "createdAt": "2026-06-19T05:38:01.199Z",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "sortOrder": 2,
+            "updatedAt": "2026-06-19T05:38:01.199Z",
+            "checklistId": "d71785e4-cdb2-4909-8372-b1bb64077dd7",
+            "completedAt": null,
+            "isCompleted": false
+          },
+          {
+            "id": "53428c04-34cd-4c54-ab21-e94e4dacf7e4",
+            "label": "Collect tool marks",
+            "createdAt": "2026-06-19T05:38:01.199Z",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "sortOrder": 3,
+            "updatedAt": "2026-06-19T05:38:01.199Z",
+            "checklistId": "d71785e4-cdb2-4909-8372-b1bb64077dd7",
+            "completedAt": null,
+            "isCompleted": false
+          },
+          {
+            "id": "83e8512c-d300-4e4f-9ab1-1c0e9cb1a1f2",
+            "label": "Identify witnesses",
+            "createdAt": "2026-06-19T05:38:01.199Z",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "sortOrder": 4,
+            "updatedAt": "2026-06-19T05:38:01.199Z",
+            "checklistId": "d71785e4-cdb2-4909-8372-b1bb64077dd7",
+            "completedAt": null,
+            "isCompleted": false
+          },
+          {
+            "id": "f9f83cc3-cd0c-4100-bdec-3be655fc4868",
+            "label": "Check CCTV",
+            "createdAt": "2026-06-19T05:38:01.199Z",
+            "sessionId": "4c1887e3-9ea1-47d7-b8d7-95b79ebdf7ab",
+            "sortOrder": 5,
+            "updatedAt": "2026-06-19T05:38:01.199Z",
+            "checklistId": "d71785e4-cdb2-4909-8372-b1bb64077dd7",
+            "completedAt": null,
+            "isCompleted": false
+          }
+        ]
+      }
+    ]
+  },
+  "reportType": "INVESTIGATION_REPORT",
+  "generatedAt": "2026-06-19T05:38:01.652Z"
+}

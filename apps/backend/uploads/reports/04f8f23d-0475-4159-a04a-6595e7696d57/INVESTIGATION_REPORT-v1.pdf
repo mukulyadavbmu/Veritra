@@ -1,0 +1,156 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 5099 >>
+stream
+BT /F1 10 Tf 40 760 Td 12 TL
+(Veritra Report) Tj T*
+(Report Type: INVESTIGATION_REPORT) Tj T*
+(Version: 1) Tj T*
+() Tj T*
+({) Tj T*
+(  "content": {) Tj T*
+(    "evidence": {) Tj T*
+(      "evidenceList": [) Tj T*
+(        {) Tj T*
+(          "type": "DOCUMENT",) Tj T*
+(          "title": "FIR Document FIR-2026-900005",) Tj T*
+(          "status": "COLLECTED",) Tj T*
+(          "evidenceId": "EV-900013",) Tj T*
+(          "currentHolder": "IO Kabir Mehta",) Tj T*
+(          "chainOfCustody": [],) Tj T*
+(          "verificationResults": [) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            }) Tj T*
+(          ]) Tj T*
+(        },) Tj T*
+(        {) Tj T*
+(          "type": "DOCUMENT",) Tj T*
+(          "title": "Parking receipt",) Tj T*
+(          "status": "COLLECTED",) Tj T*
+(          "evidenceId": "EV-900014",) Tj T*
+(          "currentHolder": "IO Kabir Mehta",) Tj T*
+(          "chainOfCustody": [],) Tj T*
+(          "verificationResults": [) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            }) Tj T*
+(          ]) Tj T*
+(        },) Tj T*
+(        {) Tj T*
+(          "type": "IMAGE",) Tj T*
+(          "title": "Crime scene photo - scene.jpg",) Tj T*
+(          "status": "COLLECTED",) Tj T*
+(          "evidenceId": "EV-900016",) Tj T*
+(          "currentHolder": "IO Kabir Mehta",) Tj T*
+(          "chainOfCustody": [],) Tj T*
+(          "verificationResults": [) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "0936618c04c6c867c2b88b42599f873be1586da262bb2afaf127849fd5f873fe",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            }) Tj T*
+(          ]) Tj T*
+(        },) Tj T*
+(        {) Tj T*
+(          "type": "AUDIO",) Tj T*
+(          "title": "Crime scene voice note - scene-voice.mp3",) Tj T*
+(          "status": "COLLECTED",) Tj T*
+(          "evidenceId": "EV-900017",) Tj T*
+(          "currentHolder": "IO Kabir Mehta",) Tj T*
+(          "chainOfCustody": [],) Tj T*
+(          "verificationResults": [) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "fd2e88700991a6115eaa994a670ea2ce45b592be0c826f8f728ec203437a433f",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            }) Tj T*
+(          ]) Tj T*
+(        },) Tj T*
+(        {) Tj T*
+(          "type": "DOCUMENT",) Tj T*
+(          "title": "Parking CCTV request receipt",) Tj T*
+(          "status": "STORED",) Tj T*
+(          "evidenceId": "EV-900015",) Tj T*
+(          "currentHolder": "CSO Meera Singh",) Tj T*
+(          "chainOfCustody": [) Tj T*
+(            {) Tj T*
+(              "to": "CSO Meera Singh",) Tj T*
+(              "from": "IO Kabir Mehta",) Tj T*
+(              "notes": "Handed over in sealed envelope.",) Tj T*
+(              "reason": "For scene review",) Tj T*
+(              "timestamp": "2026-06-19T05:39:49.889Z") Tj T*
+(            }) Tj T*
+(          ],) Tj T*
+(          "verificationResults": [) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            },) Tj T*
+(            {) Tj T*
+(              "algorithm": "SHA256",) Tj T*
+(              "duplicate": true,) Tj T*
+(              "hashValue": "d7dd0115be8b79ae057b3f6ca0fcee578085ba6919dcb70e8643a2aff537d9b5",) Tj T*
+(              "integrityStatus": "VERIFIED",) Tj T*
+(              "authenticityStatus": "DUPLICATE") Tj T*
+(            }) Tj T*
+(          ]) Tj T*
+(        }) Tj T*
+(      ]) Tj T*
+(    },) Tj T*
+(    "suspects": [) Tj T*
+(      {) Tj T*
+(        "id": "944bbf54-da63-47e7-9bb1-0905088c3c0f",) Tj T*
+(        "age": 31,) Tj T*
+(        "alias": "Raka",) Tj T*
+(        "phone": "+91-90123-45000",) Tj T*
+(        "caseId": "f48838ca-602f-4510-a0aa-9432c03169ef",) Tj T*
+(        "gender": "Male",) Tj T*
+(        "status": "ACTIVE",) Tj T*
+(        "address": "Shivaji Nagar, Bengaluru",) Tj T*
+(        "fullName": "Rakesh Kumar",) Tj T*
+(        "metadata": null,) Tj T*
+(        "createdAt": "2026-06-19T05:39:48.937Z",) Tj T*
+(        "updatedAt": "2026-06-19T05:39:48.956Z",) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+5462
+%%EOF

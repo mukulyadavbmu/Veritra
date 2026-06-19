@@ -1,0 +1,1250 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleCode {
+  ADMIN
+  SHO
+  INVESTIGATING_OFFICER
+  CRIME_SCENE_OFFICER
+  FORENSIC_OFFICER
+  VICTIM_WITNESS
+}
+
+enum CaseStatus {
+  DRAFT
+  OPEN
+  UNDER_INVESTIGATION
+  ON_HOLD
+  CLOSED
+  ARCHIVED
+  FIR_REGISTERED
+  CRIME_SCENE_VISITED
+  EVIDENCE_COLLECTION_ONGOING
+  SUSPECT_IDENTIFIED
+  SUSPECT_ARRESTED
+  CHARGESHEET_PREPARED
+  SENT_TO_COURT
+  CASE_CLOSED
+}
+
+enum CasePriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum AssignmentStatus {
+  ACTIVE
+  RELEASED
+}
+
+enum TimelineEventType {
+  FIR_REGISTERED
+  CASE_CREATED
+  CASE_UPDATED
+  CASE_ATTACHMENT_ADDED
+  OFFICER_ASSIGNED
+  STATUS_CHANGED
+  MANUAL_ENTRY
+  SUSPECT_ADDED
+  WITNESS_ADDED
+  VICTIM_ADDED
+  NOTE_ADDED
+  TASK_CREATED
+  TASK_COMPLETED
+  EVIDENCE_CREATED
+  EVIDENCE_UPLOADED
+  EVIDENCE_TRANSFERRED
+  HASH_VERIFIED
+  DUPLICATE_DETECTED
+  CRIME_SCENE_STARTED
+  CHECKLIST_COMPLETED
+  PHOTO_CAPTURED
+  VOICE_NOTE_RECORDED
+  CRIME_SCENE_COMPLETED
+  REPORT_GENERATED
+  REPORT_EXPORTED
+  COURT_PACKAGE_GENERATED
+  SIMILAR_CASES_GENERATED
+  ENTITY_LINK_CREATED
+  GRAPH_UPDATED
+  PORTAL_ACCESS_GRANTED
+  DOCUMENT_REQUESTED
+  DOCUMENT_UPLOADED
+  APPOINTMENT_CREATED
+  NOTICE_SENT
+  MISSING_PERSON_REGISTERED
+  LEAD_SUBMITTED
+  SIGHTING_REPORTED
+  MISSING_PERSON_LOCATED
+  PUBLIC_INTELLIGENCE_SEARCHED
+  PUBLIC_INTELLIGENCE_REVIEWED
+  PUBLIC_INTELLIGENCE_REPORT_GENERATED
+  SYSTEM_EVENT
+}
+
+enum AuditActionType {
+  CREATE
+  READ
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  TOKEN_REFRESH
+  ASSIGN
+  STATUS_CHANGE
+  CASE_CREATED
+  CASE_UPDATED
+  FIR_CREATED
+  CASE_ATTACHMENT_ADDED
+  TIMELINE_EXPORTED
+  OFFICER_ASSIGNED
+  SUSPECT_ADDED
+  WITNESS_ADDED
+  VICTIM_ADDED
+  NOTE_ADDED
+  TASK_CREATED
+  TASK_COMPLETED
+  EVIDENCE_CREATED
+  EVIDENCE_UPDATED
+  EVIDENCE_TRANSFERRED
+  HASH_VERIFIED
+  DUPLICATE_DETECTED
+  CRIME_SCENE_STARTED
+  CHECKLIST_COMPLETED
+  PHOTO_CAPTURED
+  VOICE_NOTE_RECORDED
+  CRIME_SCENE_COMPLETED
+  REPORT_GENERATED
+  REPORT_EXPORTED
+  COURT_PACKAGE_GENERATED
+  SIMILAR_CASES_GENERATED
+  ENTITY_LINK_CREATED
+  GRAPH_UPDATED
+  PORTAL_ACCESS_GRANTED
+  PORTAL_ACCESS_REVOKED
+  DOCUMENT_REQUESTED
+  DOCUMENT_UPLOADED
+  APPOINTMENT_CREATED
+  NOTICE_SENT
+  MISSING_PERSON_REGISTERED
+  LEAD_SUBMITTED
+  SIGHTING_REPORTED
+  MISSING_PERSON_LOCATED
+  UPLOAD_REJECTED
+  REFRESH_TOKEN_REUSED
+  PUBLIC_INTELLIGENCE_SEARCHED
+  PUBLIC_INTELLIGENCE_REVIEWED
+  PUBLIC_INTELLIGENCE_REPORT_GENERATED
+}
+
+enum PublicIntelligenceSourceType {
+  PUBLIC_NEWS_MENTION
+  PUBLIC_COURT_MENTION
+  PUBLIC_REGISTRY
+  PUBLIC_DIRECTORY
+  PUBLIC_DOCUMENT
+}
+
+enum PublicIntelligenceResultStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum PublicIntelligenceReportStatus {
+  DRAFT
+  OFFICER_REVIEWED
+  ATTACHED_TO_CASE
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum PersonStatus {
+  ACTIVE
+  CLEARED
+  UNAVAILABLE
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum EvidenceType {
+  PHYSICAL
+  DIGITAL
+  DOCUMENT
+  AUDIO
+  VIDEO
+  IMAGE
+  FORENSIC
+}
+
+enum EvidenceStatus {
+  COLLECTED
+  STORED
+  SENT_TO_LAB
+  UNDER_ANALYSIS
+  SUBMITTED_TO_COURT
+  CLOSED
+}
+
+enum EvidenceIntegrityStatus {
+  VERIFIED
+  FAILED
+}
+
+enum EvidenceAuthenticityStatus {
+  ORIGINAL
+  DUPLICATE
+  UNKNOWN
+}
+
+enum CrimeSceneSessionStatus {
+  STARTED
+  IN_PROGRESS
+  COMPLETED
+  SYNC_PENDING
+}
+
+enum SyncQueueStatus {
+  PENDING
+  SYNCED
+  FAILED
+}
+
+enum ReportType {
+  CASE_SUMMARY
+  EVIDENCE_REPORT
+  TIMELINE_REPORT
+  WITNESS_REPORT
+  OFFICER_ACTIVITY_REPORT
+  INVESTIGATION_REPORT
+  COURT_SUBMISSION_PACKAGE
+}
+
+enum ReportStatus {
+  GENERATED
+  EXPORTED
+  ARCHIVED
+}
+
+enum ReportExportFormat {
+  PDF
+  JSON
+}
+
+enum AnalyticsArea {
+  OVERVIEW
+  CASES
+  OFFICERS
+  INVESTIGATIONS
+  CRIME
+}
+
+enum AnalyticsJobStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum PortalUserStatus {
+  ACTIVE
+  REVOKED
+}
+
+enum AppointmentType {
+  INTERVIEW
+  STATEMENT
+  EVIDENCE_REVIEW
+  COURT_PREPARATION
+  FOLLOW_UP
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}
+
+enum NotificationType {
+  NOTICE
+  APPOINTMENT
+  DOCUMENT_REQUEST
+  CASE_STATUS
+}
+
+enum DocumentRequestStatus {
+  PENDING
+  UPLOADED
+  REVIEWED
+  CANCELLED
+}
+
+enum MissingPersonStatus {
+  MISSING
+  LOCATED
+  CLOSED
+}
+
+enum MissingPersonLeadStatus {
+  NEW
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id              String           @id @default(uuid()) @db.Uuid
+  email           String           @unique
+  passwordHash    String           @map("password_hash")
+  fullName        String           @map("full_name")
+  badgeNumber     String?          @unique @map("badge_number")
+  phone           String?
+  isActive        Boolean          @default(true) @map("is_active")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  roleId          String           @map("role_id") @db.Uuid
+  role            Role             @relation(fields: [roleId], references: [id])
+  caseAssignments CaseAssignment[]
+  createdCases    Case[]           @relation("CaseCreator")
+  auditLogs       AuditLog[]
+  timelineEvents  TimelineEvent[]  @relation("TimelineActor")
+  notes           CaseNote[]
+  createdTasks    Task[]           @relation("TaskCreator")
+  assignedTasks   Task[]           @relation("TaskAssignee")
+  collectedEvidence Evidence[]      @relation("EvidenceCollectionOfficer")
+  heldEvidence      Evidence[]      @relation("EvidenceCurrentHolder")
+  evidenceTransfersFrom EvidenceTransfer[] @relation("EvidenceTransferFrom")
+  evidenceTransfersTo   EvidenceTransfer[] @relation("EvidenceTransferTo")
+  crimeSceneSessions CrimeSceneSession[]
+  crimeScenePhotos CrimeScenePhoto[]
+  crimeSceneVoiceNotes CrimeSceneVoiceNote[]
+  syncQueueItems SyncQueueItem[]
+  generatedReports Report[] @relation("ReportGenerator")
+  reportExports ReportExport[] @relation("ReportExporter")
+  appointments Appointment[]
+  createdMissingPersons MissingPerson[] @relation("MissingPersonCreator")
+  refreshTokens RefreshToken[]
+  publicIntelligenceSearches PublicIntelligenceSearch[] @relation("PublicIntelligenceSearchOfficer")
+  publicIntelligenceReviews PublicIntelligenceResult[] @relation("PublicIntelligenceReviewer")
+  publicIntelligenceReports PublicIntelligenceReport[] @relation("PublicIntelligenceReportGenerator")
+  loginHistory LoginHistory[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique @map("token_hash")
+  issuedAt   DateTime  @default(now()) @map("issued_at")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  deviceInfo Json?     @map("device_info")
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model LoginHistory {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String?  @map("user_id") @db.Uuid
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  loginTime DateTime @default(now()) @map("login_time")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  success   Boolean
+
+  @@index([userId, loginTime])
+  @@index([success, loginTime])
+  @@map("login_history")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        RoleCode @unique
+  name        String
+  description String?
+  permissions String[] @default([])
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  users       User[]
+
+  @@map("roles")
+}
+
+model Case {
+  id              String           @id @default(uuid()) @db.Uuid
+  caseId          String           @unique @map("case_id")
+  title           String
+  description     String?
+  status          CaseStatus       @default(DRAFT)
+  priority        CasePriority     @default(MEDIUM)
+  crimeType       String           @map("crime_type")
+  location        Json
+  complainantName    String?       @map("complainant_name")
+  complainantPhone   String?       @map("complainant_phone")
+  complainantAddress String?       @map("complainant_address")
+  createdById     String           @map("created_by_id") @db.Uuid
+  createdBy       User             @relation("CaseCreator", fields: [createdById], references: [id])
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  assignments     CaseAssignment[]
+  suspects        Suspect[]
+  witnesses       Witness[]
+  victims         Victim[]
+  notes           CaseNote[]
+  tasks           Task[]
+  evidence        Evidence[]
+  crimeSceneSessions CrimeSceneSession[]
+  crimeScenePhotos CrimeScenePhoto[]
+  crimeSceneVoiceNotes CrimeSceneVoiceNote[]
+  reports         Report[]
+  auditLogs       AuditLog[]
+  timelineEvents  TimelineEvent[]
+  similarityIndex    CaseSimilarityIndex?
+  entityLinks        EntityLink[]
+  graphSnapshotCache GraphSnapshotCache?
+  recommendations    InvestigationRecommendation[]
+  portalUsers         PortalUser[]
+  appointments        Appointment[]
+  documentRequests    DocumentRequest[]
+  missingPersons      MissingPerson[]
+  publicIntelligenceSearches PublicIntelligenceSearch[]
+  publicIntelligenceReports PublicIntelligenceReport[]
+  firRecords       FirRecord[]
+  attachments      CaseAttachment[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([crimeType])
+  @@index([complainantPhone])
+  @@map("cases")
+}
+
+model CaseSequence {
+  year      Int      @id
+  lastValue Int      @default(0) @map("last_value")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("case_sequences")
+}
+
+model EvidenceSequence {
+  id        Int      @id @default(1)
+  lastValue Int      @default(0) @map("last_value")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("evidence_sequences")
+}
+
+model FirSequence {
+  year      Int      @id
+  lastValue Int      @default(0) @map("last_value")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("fir_sequences")
+}
+
+model FirRecord {
+  id             String        @id @default(uuid()) @db.Uuid
+  caseId         String        @map("case_id") @db.Uuid
+  case           Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  firNumber      String        @unique @map("fir_number")
+  firDate        DateTime      @map("fir_date")
+  station        String
+  filedBy        String        @map("filed_by")
+  documentFileId String?       @map("document_file_id") @db.Uuid
+  documentFile   EvidenceFile? @relation(fields: [documentFileId], references: [id], onDelete: SetNull)
+  createdAt      DateTime      @default(now()) @map("created_at")
+
+  @@index([caseId])
+  @@index([firDate])
+  @@map("fir_records")
+}
+
+model CaseAttachment {
+  id             String        @id @default(uuid()) @db.Uuid
+  caseId         String        @map("case_id") @db.Uuid
+  case           Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title          String
+  attachmentType String        @map("attachment_type")
+  documentFileId String        @map("document_file_id") @db.Uuid
+  documentFile   EvidenceFile  @relation(fields: [documentFileId], references: [id], onDelete: Cascade)
+  uploadedById   String        @map("uploaded_by_id") @db.Uuid
+  uploadedAt     DateTime      @default(now()) @map("uploaded_at")
+
+  @@index([caseId, uploadedAt])
+  @@map("case_attachments")
+}
+
+model CaseAssignment {
+  id         String           @id @default(uuid()) @db.Uuid
+  caseId     String           @map("case_id") @db.Uuid
+  case       Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  userId     String           @map("user_id") @db.Uuid
+  user       User             @relation(fields: [userId], references: [id])
+  roleOnCase String           @map("role_on_case")
+  status     AssignmentStatus @default(ACTIVE)
+  assignedAt DateTime         @default(now()) @map("assigned_at")
+  releasedAt DateTime?        @map("released_at")
+
+  @@unique([caseId, userId, roleOnCase])
+  @@index([userId])
+  @@map("case_assignments")
+}
+
+model TimelineEvent {
+  id          String            @id @default(uuid()) @db.Uuid
+  caseId      String            @map("case_id") @db.Uuid
+  case        Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  eventType   TimelineEventType @map("event_type")
+  title       String
+  description String?
+  actorId     String?           @map("actor_id") @db.Uuid
+  actor       User?             @relation("TimelineActor", fields: [actorId], references: [id])
+  occurredAt  DateTime          @default(now()) @map("occurred_at")
+  metadata    Json?
+  createdAt   DateTime          @default(now()) @map("created_at")
+
+  @@index([caseId, occurredAt])
+  @@index([eventType])
+  @@map("timeline_events")
+}
+
+model Suspect {
+  id          String       @id @default(uuid()) @db.Uuid
+  caseId      String       @map("case_id") @db.Uuid
+  case        Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fullName    String       @map("full_name")
+  alias       String?
+  age         Int?
+  gender      String?
+  phone       String?
+  address     String?
+  status      PersonStatus @default(ACTIVE)
+  description String?
+  metadata    Json?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([caseId])
+  @@map("suspects")
+}
+
+model Witness {
+  id          String       @id @default(uuid()) @db.Uuid
+  caseId      String       @map("case_id") @db.Uuid
+  case        Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fullName    String       @map("full_name")
+  phone       String?
+  address     String?
+  statement   String?
+  status      PersonStatus @default(ACTIVE)
+  metadata    Json?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  portalUsers PortalUser[]
+
+  @@index([caseId])
+  @@map("witnesses")
+}
+
+model Victim {
+  id          String       @id @default(uuid()) @db.Uuid
+  caseId      String       @map("case_id") @db.Uuid
+  case        Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fullName    String       @map("full_name")
+  phone       String?
+  address     String?
+  status      PersonStatus @default(ACTIVE)
+  impactNote  String?      @map("impact_note")
+  metadata    Json?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  portalUsers PortalUser[]
+
+  @@index([caseId])
+  @@map("victims")
+}
+
+model CaseNote {
+  id        String   @id @default(uuid()) @db.Uuid
+  caseId    String   @map("case_id") @db.Uuid
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  authorId  String   @map("author_id") @db.Uuid
+  author    User     @relation(fields: [authorId], references: [id])
+  title     String?
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@index([caseId, createdAt])
+  @@map("case_notes")
+}
+
+model Task {
+  id           String     @id @default(uuid()) @db.Uuid
+  caseId       String     @map("case_id") @db.Uuid
+  case         Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  status       TaskStatus @default(TODO)
+  priority     CasePriority @default(MEDIUM)
+  createdById  String     @map("created_by_id") @db.Uuid
+  createdBy    User       @relation("TaskCreator", fields: [createdById], references: [id])
+  assignedToId String?    @map("assigned_to_id") @db.Uuid
+  assignedTo   User?      @relation("TaskAssignee", fields: [assignedToId], references: [id])
+  dueAt        DateTime?  @map("due_at")
+  completedAt  DateTime?  @map("completed_at")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@index([caseId, status])
+  @@index([assignedToId])
+  @@map("tasks")
+}
+
+model Evidence {
+  id                  String         @id @default(uuid()) @db.Uuid
+  caseId              String         @map("case_id") @db.Uuid
+  case                Case           @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  evidenceId          String         @unique @map("evidence_id")
+  title               String
+  description         String?
+  evidenceType        EvidenceType   @map("evidence_type")
+  status              EvidenceStatus @default(COLLECTED)
+  collectionTime      DateTime       @map("collection_time")
+  collectionOfficerId String         @map("collection_officer_id") @db.Uuid
+  collectionOfficer   User           @relation("EvidenceCollectionOfficer", fields: [collectionOfficerId], references: [id])
+  gpsLocation         Json?          @map("gps_location")
+  currentHolderId     String         @map("current_holder_id") @db.Uuid
+  currentHolder       User           @relation("EvidenceCurrentHolder", fields: [currentHolderId], references: [id])
+  storageLocation     String?        @map("storage_location")
+  qrCode              String?        @map("qr_code")
+  barcode             String?
+  createdAt           DateTime       @default(now()) @map("created_at")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+  transfers           EvidenceTransfer[]
+  files               EvidenceFile[]
+  hashes              EvidenceHash[]
+  crimeScenePhotos    CrimeScenePhoto[]
+  crimeSceneVoiceNotes CrimeSceneVoiceNote[]
+
+  @@index([caseId])
+  @@index([evidenceType])
+  @@index([status])
+  @@map("evidence")
+}
+
+model EvidenceTransfer {
+  id             String   @id @default(uuid()) @db.Uuid
+  evidenceId     String   @map("evidence_id") @db.Uuid
+  evidence       Evidence @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  fromOfficerId  String   @map("from_officer_id") @db.Uuid
+  fromOfficer    User     @relation("EvidenceTransferFrom", fields: [fromOfficerId], references: [id])
+  toOfficerId    String   @map("to_officer_id") @db.Uuid
+  toOfficer      User     @relation("EvidenceTransferTo", fields: [toOfficerId], references: [id])
+  timestamp      DateTime @default(now())
+  reason         String
+  notes          String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@index([evidenceId, timestamp])
+  @@map("evidence_transfers")
+}
+
+model EvidenceFile {
+  id               String         @id @default(uuid()) @db.Uuid
+  evidenceId       String         @map("evidence_id") @db.Uuid
+  evidence         Evidence       @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  mimeType         String         @map("mime_type")
+  fileSize         Int            @map("file_size")
+  originalFilename String         @map("original_filename")
+  storagePath      String         @map("storage_path")
+  uploadedById     String?        @map("uploaded_by_id") @db.Uuid
+  metadata         Json?
+  uploadedAt       DateTime       @default(now()) @map("uploaded_at")
+  hash             EvidenceHash?
+  firRecords       FirRecord[]
+  caseAttachments  CaseAttachment[]
+  documentRequests DocumentRequest[]
+  missingPersonLeadAttachments MissingPersonLead[]
+
+  @@index([evidenceId])
+  @@map("evidence_files")
+}
+
+model EvidenceHash {
+  id                 String                       @id @default(uuid()) @db.Uuid
+  evidenceId         String                       @map("evidence_id") @db.Uuid
+  evidence           Evidence                     @relation(fields: [evidenceId], references: [id], onDelete: Cascade)
+  fileId             String                       @unique @map("file_id") @db.Uuid
+  file               EvidenceFile                 @relation(fields: [fileId], references: [id], onDelete: Cascade)
+  algorithm          String                       @default("SHA256")
+  hashValue          String                       @map("hash_value")
+  integrityStatus    EvidenceIntegrityStatus      @default(VERIFIED) @map("integrity_status")
+  authenticityStatus EvidenceAuthenticityStatus   @default(ORIGINAL) @map("authenticity_status")
+  metadata           Json?
+  isDuplicate        Boolean                      @default(false) @map("is_duplicate")
+  duplicateOfHashId  String?                      @map("duplicate_of_hash_id") @db.Uuid
+  verifiedAt         DateTime                     @default(now()) @map("verified_at")
+  createdAt          DateTime                     @default(now()) @map("created_at")
+
+  @@index([hashValue])
+  @@index([evidenceId])
+  @@map("evidence_hashes")
+}
+
+model CrimeSceneSession {
+  id          String                  @id @default(uuid()) @db.Uuid
+  caseId      String                  @map("case_id") @db.Uuid
+  case        Case                    @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  officerId   String                  @map("officer_id") @db.Uuid
+  officer     User                    @relation(fields: [officerId], references: [id])
+  crimeType   String                  @map("crime_type")
+  startedAt   DateTime                @default(now()) @map("started_at")
+  completedAt DateTime?               @map("completed_at")
+  gpsLocation Json?                   @map("gps_location")
+  notes       String?
+  status      CrimeSceneSessionStatus @default(STARTED)
+  checklistItems CrimeSceneChecklistItem[]
+  photos      CrimeScenePhoto[]
+  voiceNotes  CrimeSceneVoiceNote[]
+  createdAt   DateTime                @default(now()) @map("created_at")
+  updatedAt   DateTime                @updatedAt @map("updated_at")
+
+  @@index([caseId])
+  @@index([officerId])
+  @@index([status])
+  @@map("crime_scene_sessions")
+}
+
+model CrimeSceneChecklist {
+  id        String   @id @default(uuid()) @db.Uuid
+  crimeType String   @unique @map("crime_type")
+  title     String
+  items     CrimeSceneChecklistItem[]
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("crime_scene_checklists")
+}
+
+model CrimeSceneChecklistItem {
+  id          String               @id @default(uuid()) @db.Uuid
+  checklistId String?              @map("checklist_id") @db.Uuid
+  checklist   CrimeSceneChecklist? @relation(fields: [checklistId], references: [id], onDelete: SetNull)
+  sessionId   String               @map("session_id") @db.Uuid
+  session     CrimeSceneSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  label       String
+  sortOrder   Int                  @default(0) @map("sort_order")
+  isCompleted Boolean              @default(false) @map("is_completed")
+  completedAt DateTime?            @map("completed_at")
+  createdAt   DateTime             @default(now()) @map("created_at")
+  updatedAt   DateTime             @updatedAt @map("updated_at")
+
+  @@index([sessionId])
+  @@map("crime_scene_checklist_items")
+}
+
+model CrimeScenePhoto {
+  id          String            @id @default(uuid()) @db.Uuid
+  sessionId   String            @map("session_id") @db.Uuid
+  session     CrimeSceneSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  caseId      String            @map("case_id") @db.Uuid
+  case        Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  officerId   String            @map("officer_id") @db.Uuid
+  officer     User              @relation(fields: [officerId], references: [id])
+  filename    String
+  storagePath String            @map("storage_path")
+  mimeType    String            @map("mime_type")
+  fileSize    Int               @map("file_size")
+  timestamp   DateTime          @default(now())
+  gpsLocation Json?             @map("gps_location")
+  notes       String?
+  evidenceId  String?           @map("evidence_id") @db.Uuid
+  evidence    Evidence?         @relation(fields: [evidenceId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([caseId])
+  @@map("crime_scene_photos")
+}
+
+model CrimeSceneVoiceNote {
+  id          String            @id @default(uuid()) @db.Uuid
+  sessionId   String            @map("session_id") @db.Uuid
+  session     CrimeSceneSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  caseId      String            @map("case_id") @db.Uuid
+  case        Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  officerId   String            @map("officer_id") @db.Uuid
+  officer     User              @relation(fields: [officerId], references: [id])
+  filename    String
+  storagePath String            @map("storage_path")
+  mimeType    String            @map("mime_type")
+  fileSize    Int               @map("file_size")
+  duration    Int?
+  timestamp   DateTime          @default(now())
+  notes       String?
+  evidenceId  String?           @map("evidence_id") @db.Uuid
+  evidence    Evidence?         @relation(fields: [evidenceId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([caseId])
+  @@map("crime_scene_voice_notes")
+}
+
+model SyncQueueItem {
+  id         String          @id @default(uuid()) @db.Uuid
+  userId     String          @map("user_id") @db.Uuid
+  user       User            @relation(fields: [userId], references: [id])
+  actionType String          @map("action_type")
+  payload    Json
+  status     SyncQueueStatus @default(PENDING)
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+
+  @@index([userId, status])
+  @@map("sync_queue")
+}
+
+model Report {
+  id          String       @id @default(uuid()) @db.Uuid
+  caseId      String       @map("case_id") @db.Uuid
+  case        Case         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  reportType  ReportType   @map("report_type")
+  generatedBy String       @map("generated_by") @db.Uuid
+  generator   User         @relation("ReportGenerator", fields: [generatedBy], references: [id])
+  generatedAt DateTime     @default(now()) @map("generated_at")
+  status      ReportStatus @default(GENERATED)
+  contentJson Json         @map("content_json")
+  version     Int
+  exports     ReportExport[]
+
+  @@unique([caseId, reportType, version])
+  @@index([caseId, reportType])
+  @@map("reports")
+}
+
+model ReportExport {
+  id          String             @id @default(uuid()) @db.Uuid
+  reportId    String             @map("report_id") @db.Uuid
+  report      Report             @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  format      ReportExportFormat
+  storagePath String             @map("storage_path")
+  exportedBy  String             @map("exported_by") @db.Uuid
+  exporter    User               @relation("ReportExporter", fields: [exportedBy], references: [id])
+  exportedAt  DateTime           @default(now()) @map("exported_at")
+
+  @@index([reportId])
+  @@map("report_exports")
+}
+
+model AnalyticsSnapshot {
+  id         String        @id @default(uuid()) @db.Uuid
+  area       AnalyticsArea
+  metrics    Json
+  generatedAt DateTime    @default(now()) @map("generated_at")
+  createdAt  DateTime     @default(now()) @map("created_at")
+
+  @@index([area, generatedAt])
+  @@map("analytics_snapshots")
+}
+
+model AnalyticsJob {
+  id          String             @id @default(uuid()) @db.Uuid
+  area        AnalyticsArea
+  status      AnalyticsJobStatus @default(QUEUED)
+  startedAt   DateTime?          @map("started_at")
+  completedAt DateTime?          @map("completed_at")
+  error       String?
+  metadata    Json?
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@index([area, status])
+  @@map("analytics_jobs")
+}
+
+model PortalUser {
+  id              String            @id @default(uuid()) @db.Uuid
+  caseId          String            @map("case_id") @db.Uuid
+  case            Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  linkedVictimId  String?           @map("linked_victim_id") @db.Uuid
+  linkedVictim    Victim?           @relation(fields: [linkedVictimId], references: [id], onDelete: SetNull)
+  linkedWitnessId String?           @map("linked_witness_id") @db.Uuid
+  linkedWitness   Witness?          @relation(fields: [linkedWitnessId], references: [id], onDelete: SetNull)
+  email           String
+  phone           String?
+  status          PortalUserStatus  @default(ACTIVE)
+  createdAt       DateTime          @default(now()) @map("created_at")
+  accessTokens    PortalAccessToken[]
+  notifications   Notification[]
+  appointments    Appointment[]
+  documentRequests DocumentRequest[]
+
+  @@unique([caseId, email])
+  @@index([caseId, status])
+  @@index([email])
+  @@map("portal_users")
+}
+
+model PortalAccessToken {
+  id           String     @id @default(uuid()) @db.Uuid
+  portalUserId String     @map("portal_user_id") @db.Uuid
+  portalUser   PortalUser @relation(fields: [portalUserId], references: [id], onDelete: Cascade)
+  token        String     @unique
+  expiresAt    DateTime   @map("expires_at")
+  usedAt       DateTime?  @map("used_at")
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  @@index([portalUserId])
+  @@index([token])
+  @@map("portal_access_tokens")
+}
+
+model Appointment {
+  id            String            @id @default(uuid()) @db.Uuid
+  caseId        String            @map("case_id") @db.Uuid
+  case          Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  participantId String            @map("participant_id") @db.Uuid
+  participant   PortalUser        @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  type          AppointmentType
+  scheduledAt   DateTime          @map("scheduled_at")
+  location      String
+  status        AppointmentStatus @default(SCHEDULED)
+  notes         String?
+  createdById   String?           @map("created_by_id") @db.Uuid
+  createdBy     User?             @relation(fields: [createdById], references: [id])
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  @@index([caseId, scheduledAt])
+  @@index([participantId, status])
+  @@map("appointments")
+}
+
+model Notification {
+  id           String           @id @default(uuid()) @db.Uuid
+  portalUserId String           @map("portal_user_id") @db.Uuid
+  portalUser   PortalUser       @relation(fields: [portalUserId], references: [id], onDelete: Cascade)
+  title        String
+  message      String
+  type         NotificationType
+  readAt       DateTime?        @map("read_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  @@index([portalUserId, readAt])
+  @@map("notifications")
+}
+
+model DocumentRequest {
+  id             String                @id @default(uuid()) @db.Uuid
+  caseId         String                @map("case_id") @db.Uuid
+  case           Case                  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  requestedFrom  String                @map("requested_from") @db.Uuid
+  portalUser     PortalUser            @relation(fields: [requestedFrom], references: [id], onDelete: Cascade)
+  title          String
+  description    String?
+  status         DocumentRequestStatus @default(PENDING)
+  uploadedFileId String?               @map("uploaded_file_id") @db.Uuid
+  uploadedFile   EvidenceFile?         @relation(fields: [uploadedFileId], references: [id], onDelete: SetNull)
+  createdAt      DateTime              @default(now()) @map("created_at")
+  updatedAt      DateTime              @updatedAt @map("updated_at")
+
+  @@index([caseId, status])
+  @@index([requestedFrom, status])
+  @@map("document_requests")
+}
+
+model MissingPerson {
+  id                  String              @id @default(uuid()) @db.Uuid
+  caseId              String              @map("case_id") @db.Uuid
+  case                Case                @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  fullName            String              @map("full_name")
+  age                 Int?
+  gender              String?
+  photoUrl            String?             @map("photo_url")
+  lastKnownLocation   Json                @map("last_known_location")
+  lastSeenAt          DateTime            @map("last_seen_at")
+  physicalDescription String?             @map("physical_description")
+  clothingDescription String?             @map("clothing_description")
+  status              MissingPersonStatus @default(MISSING)
+  createdById         String              @map("created_by") @db.Uuid
+  createdBy           User                @relation("MissingPersonCreator", fields: [createdById], references: [id])
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+  leads               MissingPersonLead[]
+  sightings           MissingPersonSighting[]
+
+  @@index([caseId, status])
+  @@index([fullName])
+  @@map("missing_persons")
+}
+
+model MissingPersonLead {
+  id              String                  @id @default(uuid()) @db.Uuid
+  missingPersonId String                  @map("missing_person_id") @db.Uuid
+  missingPerson   MissingPerson           @relation(fields: [missingPersonId], references: [id], onDelete: Cascade)
+  submittedBy     String                  @map("submitted_by")
+  source          String
+  description     String
+  confidence      Int                     @default(50)
+  status          MissingPersonLeadStatus @default(NEW)
+  evidenceFileId  String?                 @map("evidence_file_id") @db.Uuid
+  evidenceFile    EvidenceFile?           @relation(fields: [evidenceFileId], references: [id], onDelete: SetNull)
+  createdAt       DateTime                @default(now()) @map("created_at")
+
+  @@index([missingPersonId, status])
+  @@index([createdAt])
+  @@map("missing_person_leads")
+}
+
+model MissingPersonSighting {
+  id                  String        @id @default(uuid()) @db.Uuid
+  missingPersonId     String        @map("missing_person_id") @db.Uuid
+  missingPerson       MissingPerson @relation(fields: [missingPersonId], references: [id], onDelete: Cascade)
+  latitude            Float
+  longitude           Float
+  locationDescription String        @map("location_description")
+  sightedAt           DateTime      @map("sighted_at")
+  reportedBy          String        @map("reported_by")
+  notes               String?
+  createdAt           DateTime      @default(now()) @map("created_at")
+
+  @@index([missingPersonId, sightedAt])
+  @@map("missing_person_sightings")
+}
+
+model PublicIntelligenceSearch {
+  id            String   @id @default(uuid()) @db.Uuid
+  caseId        String?  @map("case_id") @db.Uuid
+  case          Case?    @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  searchedById  String   @map("searched_by_id") @db.Uuid
+  searchedBy    User     @relation("PublicIntelligenceSearchOfficer", fields: [searchedById], references: [id])
+  name          String?
+  phoneNumber   String?  @map("phone_number")
+  email         String?
+  username      String?
+  vehicleNumber String?  @map("vehicle_number")
+  alias         String?
+  location      String?
+  searchedAt    DateTime @default(now()) @map("searched_at")
+  results       PublicIntelligenceResult[]
+  reports       PublicIntelligenceReport[]
+
+  @@index([caseId, searchedAt])
+  @@index([searchedById, searchedAt])
+  @@map("public_intelligence_searches")
+}
+
+model PublicIntelligenceResult {
+  id                 String                         @id @default(uuid()) @db.Uuid
+  searchId           String                         @map("search_id") @db.Uuid
+  search             PublicIntelligenceSearch       @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  sourceName         String                         @map("source_name")
+  sourceUrl          String                         @map("source_url")
+  sourceType         PublicIntelligenceSourceType   @map("source_type")
+  retrievedAt        DateTime                       @default(now()) @map("retrieved_at")
+  confidenceScore    Float                          @map("confidence_score")
+  title              String?
+  summary            String?
+  extractedEntities  Json?                          @map("extracted_entities")
+  matchConfidence    Float                          @default(0) @map("match_confidence")
+  matchReasons       String[]                       @default([]) @map("match_reasons")
+  conflictingSignals String[]                       @default([]) @map("conflicting_signals")
+  reviewStatus       PublicIntelligenceResultStatus @default(PENDING_REVIEW) @map("review_status")
+  reviewedById       String?                        @map("reviewed_by_id") @db.Uuid
+  reviewedBy         User?                          @relation("PublicIntelligenceReviewer", fields: [reviewedById], references: [id])
+  reviewedAt         DateTime?                      @map("reviewed_at")
+  reviewNotes        String?                        @map("review_notes")
+  createdAt          DateTime                       @default(now()) @map("created_at")
+
+  @@index([searchId, reviewStatus])
+  @@index([sourceType])
+  @@index([confidenceScore])
+  @@map("public_intelligence_results")
+}
+
+model PublicIntelligenceReport {
+  id                  String                         @id @default(uuid()) @db.Uuid
+  caseId              String?                        @map("case_id") @db.Uuid
+  case                Case?                          @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  searchId            String                         @map("search_id") @db.Uuid
+  search              PublicIntelligenceSearch       @relation(fields: [searchId], references: [id], onDelete: Cascade)
+  generatedById       String                         @map("generated_by_id") @db.Uuid
+  generatedBy         User                           @relation("PublicIntelligenceReportGenerator", fields: [generatedById], references: [id])
+  generatedAt         DateTime                       @default(now()) @map("generated_at")
+  status              PublicIntelligenceReportStatus @default(DRAFT)
+  personSummary       Json                           @map("person_summary")
+  knownAliases        String[]                       @default([]) @map("known_aliases")
+  connectedEntities   Json                           @map("connected_entities")
+  relatedCases        Json                           @map("related_cases")
+  publicMentions      Json                           @map("public_mentions")
+  confidenceNotes     String[]                       @default([]) @map("confidence_notes")
+  riskLevel           RiskLevel                      @default(LOW) @map("risk_level")
+  riskFactors         String[]                       @default([]) @map("risk_factors")
+  sourcesUsed         Json                           @map("sources_used")
+  confidenceScores    Json                           @map("confidence_scores")
+  officerReviewStatus PublicIntelligenceReportStatus @default(DRAFT) @map("officer_review_status")
+  attachedAt          DateTime?                      @map("attached_at")
+
+  @@index([caseId, generatedAt])
+  @@index([searchId])
+  @@index([status])
+  @@map("public_intelligence_reports")
+}
+
+model AuditLog {
+  id           String          @id @default(uuid()) @db.Uuid
+  actionType   AuditActionType @map("action_type")
+  userId       String?         @map("user_id") @db.Uuid
+  user         User?           @relation(fields: [userId], references: [id])
+  caseId       String?         @map("case_id") @db.Uuid
+  case         Case?           @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  targetEntity String          @map("target_entity")
+  targetId     String?         @map("target_id")
+  ipAddress    String?         @map("ip_address")
+  userAgent    String?         @map("user_agent")
+  metadata     Json?
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  @@index([actionType])
+  @@index([targetEntity, targetId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ============================================================
+// Intelligence Hub Models (Phase 5)
+// ============================================================
+
+enum IntelligenceEntityType {
+  PERSON
+  PHONE
+  EMAIL
+  ADDRESS
+  VEHICLE
+  DOCUMENT
+  EVIDENCE
+}
+
+model CaseSimilarityIndex {
+  id            String   @id @default(uuid()) @db.Uuid
+  caseId        String   @unique @map("case_id") @db.Uuid
+  case          Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  crimeType     String   @map("crime_type")
+  keywords      String[]
+  locationCity  String?  @map("location_city")
+  locationState String?  @map("location_state")
+  evidenceTypes String[] @map("evidence_types")
+  suspectNames  String[] @map("suspect_names")
+  suspectPhones String[] @map("suspect_phones")
+  caseDate      DateTime @map("case_date")
+  rawData       Json?    @map("raw_data")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  similaritiesFrom CaseSimilarityResult[] @relation("SimilarityFrom")
+  similaritiesTo   CaseSimilarityResult[] @relation("SimilarityTo")
+
+  @@index([crimeType])
+  @@map("case_similarity_indexes")
+}
+
+model CaseSimilarityResult {
+  id              String              @id @default(uuid()) @db.Uuid
+  sourceCaseId    String              @map("source_case_id") @db.Uuid
+  sourceCase      CaseSimilarityIndex @relation("SimilarityFrom", fields: [sourceCaseId], references: [id], onDelete: Cascade)
+  targetCaseId    String              @map("target_case_id") @db.Uuid
+  targetCase      CaseSimilarityIndex @relation("SimilarityTo", fields: [targetCaseId], references: [id], onDelete: Cascade)
+  similarityScore Float               @map("similarity_score")
+  factors         Json
+  computedAt      DateTime            @default(now()) @map("computed_at")
+
+  @@unique([sourceCaseId, targetCaseId])
+  @@index([sourceCaseId, similarityScore])
+  @@map("case_similarity_results")
+}
+
+model IntelligenceEntity {
+  id              String                 @id @default(uuid()) @db.Uuid
+  entityType      IntelligenceEntityType @map("entity_type")
+  value           String
+  label           String?
+  confidenceScore Float                  @default(1.0) @map("confidence_score")
+  metadata        Json?
+  createdAt       DateTime               @default(now()) @map("created_at")
+  updatedAt       DateTime               @updatedAt @map("updated_at")
+  links           EntityLink[]
+
+  @@unique([entityType, value])
+  @@index([entityType])
+  @@map("intelligence_entities")
+}
+
+model EntityLink {
+  id          String             @id @default(uuid()) @db.Uuid
+  entityId    String             @map("entity_id") @db.Uuid
+  entity      IntelligenceEntity @relation(fields: [entityId], references: [id], onDelete: Cascade)
+  caseId      String             @map("case_id") @db.Uuid
+  case        Case               @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  linkReason  String             @map("link_reason")
+  edgeType    String             @map("edge_type")
+  sourceTable String             @map("source_table")
+  sourceId    String             @map("source_id") @db.Uuid
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  @@unique([entityId, caseId, linkReason, sourceId])
+  @@index([caseId])
+  @@index([entityId])
+  @@map("entity_links")
+}
+
+model GraphSnapshotCache {
+  id         String   @id @default(uuid()) @db.Uuid
+  caseId     String   @unique @map("case_id") @db.Uuid
+  case       Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  nodesJson  Json     @map("nodes_json")
+  edgesJson  Json     @map("edges_json")
+  nodeCount  Int      @map("node_count")
+  edgeCount  Int      @map("edge_count")
+  builtAt    DateTime @default(now()) @map("built_at")
+  expiresAt  DateTime @map("expires_at")
+
+  @@map("graph_snapshot_caches")
+}
+
+model InvestigationRecommendation {
+  id          String   @id @default(uuid()) @db.Uuid
+  caseId      String   @map("case_id") @db.Uuid
+  case        Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  category    String
+  priority    String   @default("MEDIUM")
+  status      String   @default("PENDING")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([caseId, status])
+  @@map("investigation_recommendations")
+}
